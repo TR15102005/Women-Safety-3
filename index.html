@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety AI - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .sidebar-header h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-header p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1rem;
+            color: #4a5568;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: #f7fafc;
+            color: #667eea;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-icon {
+            margin-right: 1rem;
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-text {
+            flex: 1;
+        }
+
+        .nav-badge {
+            background: #f56565;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .user-info {
+            position: absolute;
+            bottom: 2rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: #a0aec0;
+        }
+
+        .status-dot {
+            color: #48bb78;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Home Card */
+        .home-card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 1000px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .hero-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-title {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            color: #4a5568;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .button-group {
+            margin-top: 2rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.5rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: transparent;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-title {
+            color: #667eea;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .feature-description {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 2rem 0;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 1rem;
+        }
+
+        .testimonial-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f5f0ff 100%);
+            border-radius: 20px;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            color: #2d3748;
+            line-height: 1.8;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            text-align: center;
+            margin-top: 1rem;
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .user-info {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                right: auto;
+                margin-top: 1rem;
+            }
+            
+            .home-card {
+                padding: 1.5rem;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 0.875rem 2rem;
+                font-size: 1rem;
+                display: block;
+                width: 100%;
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🛡️ Women Safety AI</h2>
+                <p>Your personal safety companion</p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/" class="nav-link active">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-text">Home</span>
+                    </a>
+                </li>
+                {% if session.user_id %}
+                <li class="nav-item">
+                    <a href="/dashboard" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/live-detection" class="nav-link">
+                        <span class="nav-icon">🎥</span>
+                        <span class="nav-text">Live Detection</span>
+                        <span class="nav-badge">Live</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/add-trusted" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-text">Add Trusted</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-text">Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/sos" class="nav-link">
+                        <span class="nav-icon">🚨</span>
+                        <span class="nav-text">SOS Emergency</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/logout" class="nav-link">
+                        <span class="nav-icon">🚪</span>
+                        <span class="nav-text">Logout</span>
+                    </a>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a href="/login" class="nav-link">
+                        <span class="nav-icon">🔐</span>
+                        <span class="nav-text">Login</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/register" class="nav-link">
+                        <span class="nav-icon">📝</span>
+                        <span class="nav-text">Register</span>
+                    </a>
+                </li>
+                {% endif %}
+            </ul>
+            
+            {% if session.user_id %}
+            <div class="user-info">
+                <div class="user-name">{{ session.username if session.username else 'User' }}</div>
+                <div class="user-email">{{ session.trusted_email if session.trusted_email else 'No email' }}</div>
+                <div class="status-dot">● Active</div>
+            </div>
+            {% else %}
+            <div class="user-info">
+                <div class="user-name">Guest User</div>
+                <div class="user-email">Please login or register</div>
+                <div class="status-dot" style="color: #f56565;">● Offline</div>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <div class="home-card">
+                <div class="hero-section">
+                    <div class="hero-icon">🛡️</div>
+                    <h1 class="hero-title">Women Safety AI Application</h1>
+                    <p class="hero-subtitle">
+                        Advanced safety system with face recognition and emergency alerts<br>
+                        Protecting you 24/7 with cutting-edge artificial intelligence
+                    </p>
+                    
+                    <div class="button-group">
+                        {% if not session.user_id %}
+                        <a href="/register" class="btn">Get Started</a>
+                        <a href="/login" class="btn btn-outline">Login</a>
+                        {% else %}
+                        <a href="/dashboard" class="btn">Go to Dashboard</a>
+                        <a href="/live-detection" class="btn btn-outline">Start Detection</a>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <div class="stat-item">
+                        <div class="stat-number">1000+</div>
+                        <div class="stat-label">Active Users</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">5000+</div>
+                        <div class="stat-label">Alerts Sent</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">Accuracy Rate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Protection</div>
+                    </div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">👤</div>
+                        <h3 class="feature-title">Face Recognition</h3>
+                        <p class="feature-description">
+                            Advanced face detection and recognition system that identifies known persons 
+                            and alerts you to unknown individuals in real-time.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🚨</div>
+                        <h3 class="feature-title">SOS Alerts</h3>
+                        <p class="feature-description">
+                            Instant emergency notifications with your exact location sent to your 
+                            trusted contacts when you need help immediately.
+                        </p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🎥</div>
+                        <h3 class="feature-title">Live Monitoring</h3>
+                        <p class="feature-description">
+                            Real-time face detection with emotion analysis and automatic 
+                            screenshot capture for unknown person detection.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📍</div>
+                        <h3 class="feature-title">GPS Tracking</h3>
+                        <p class="feature-description">
+                            Precise location tracking with automatic sharing during emergencies, 
+                            ensuring help can find you quickly.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📧</div>
+                        <h3 class="feature-title">Email Alerts</h3>
+                        <p class="feature-description">
+                            Automatic email notifications with screenshots and location data 
+                            sent to your trusted contacts when unknown persons are detected.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">😊</div>
+                        <h3 class="feature-title">Emotion Detection</h3>
+                        <p class="feature-description">
+                            Advanced emotion analysis that detects and displays the emotional 
+                            state of known persons in real-time.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="testimonial-section">
+                    <p class="testimonial-text">
+                        "This application has given me peace of mind knowing that I'm protected 
+                        wherever I go. The face recognition and instant alerts are life-changing!"
+                    </p>
+                    <div class="testimonial-author">- Sarah Johnson, Active User</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

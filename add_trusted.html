@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety AI - Add Trusted Person</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .sidebar-header h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-header p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1rem;
+            color: #4a5568;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: #f7fafc;
+            color: #667eea;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-icon {
+            margin-right: 1rem;
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-text {
+            flex: 1;
+        }
+
+        .nav-badge {
+            background: #f56565;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .user-info {
+            position: absolute;
+            bottom: 2rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: #a0aec0;
+        }
+
+        .status-dot {
+            color: #48bb78;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-card h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .location-status {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            padding: 0.75rem;
+            background-color: #f0f4f8;
+            border-radius: 10px;
+            color: #4a5568;
+            font-size: 0.95rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #cbd5e0;
+        }
+
+        .instructions {
+            margin: 1.5rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #f0f4ff 0%, #f5f0ff 100%);
+            border-radius: 12px;
+        }
+
+        .instructions h4 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .instructions ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .instructions li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #4a5568;
+        }
+
+        .instructions li:before {
+            content: "✓";
+            color: #48bb78;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            width: 100%;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .note {
+            margin-top: 2rem;
+            text-align: center;
+            color: #718096;
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .user-info {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                right: auto;
+                margin-top: 1rem;
+            }
+            
+            .form-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🛡️ Women Safety AI</h2>
+                <p>Your personal safety companion</p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/dashboard" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/live-detection" class="nav-link">
+                        <span class="nav-icon">🎥</span>
+                        <span class="nav-text">Live Detection</span>
+                        <span class="nav-badge">Live</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/add-trusted" class="nav-link active">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-text">Add Trusted</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-text">Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/sos" class="nav-link">
+                        <span class="nav-icon">🚨</span>
+                        <span class="nav-text">SOS Emergency</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/logout" class="nav-link">
+                        <span class="nav-icon">🚪</span>
+                        <span class="nav-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="user-info">
+                <div class="user-name">{{ session.username if session.username else 'User' }}</div>
+                <div class="user-email">{{ session.trusted_email if session.trusted_email else 'No email' }}</div>
+                <div class="status-dot">● Active</div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <div class="form-card">
+                <h2>Add Known Person</h2>
+                
+                <!-- Location Tracking Script -->
+                <script>
+                    function getLocation() {
+                        if (navigator.geolocation) {
+                            navigator.geolocation.getCurrentPosition(showPosition, showError);
+                        } else {
+                            console.log("Geolocation is not supported by this browser.");
+                            setDefaultLocation();
+                        }
+                    }
+
+                    function showPosition(position) {
+                        // Store in sessionStorage
+                        sessionStorage.setItem("latitude", position.coords.latitude);
+                        sessionStorage.setItem("longitude", position.coords.longitude);
+                        
+                        // Store in cookies
+                        document.cookie = "latitude=" + position.coords.latitude + "; path=/";
+                        document.cookie = "longitude=" + position.coords.longitude + "; path=/";
+                        
+                        console.log("Location saved: " + position.coords.latitude + ", " + position.coords.longitude);
+                        
+                        // Show location on page
+                        document.getElementById('location-status').innerHTML = '✅ Location captured: ' + 
+                            position.coords.latitude.toFixed(4) + ', ' + position.coords.longitude.toFixed(4);
+                    }
+                    
+                    function showError(error) {
+                        let message = "";
+                        switch(error.code) {
+                            case error.PERMISSION_DENIED:
+                                message = "Location access denied. Please enable location services.";
+                                break;
+                            case error.POSITION_UNAVAILABLE:
+                                message = "Location information unavailable.";
+                                break;
+                            case error.TIMEOUT:
+                                message = "Location request timed out.";
+                                break;
+                            default:
+                                message = "An unknown error occurred.";
+                        }
+                        console.log(message);
+                        document.getElementById('location-status').innerHTML = '⚠️ ' + message;
+                        setDefaultLocation();
+                    }
+                    
+                    function setDefaultLocation() {
+                        // Set default values if location not available
+                        document.cookie = "latitude=0.0; path=/";
+                        document.cookie = "longitude=0.0; path=/";
+                    }
+
+                    // Call getLocation when page loads
+                    window.onload = function() {
+                        getLocation();
+                    };
+                </script>
+                
+                <!-- Location Status Display -->
+                <div id="location-status" class="location-status">
+                    Capturing location...
+                </div>
+                
+                <div id="knownForm">
+                    <form method="POST" action="/add-trusted" onsubmit="return validateForm()">
+                        <input type="hidden" name="person_type" value="known">
+                        
+                        <div class="form-group">
+                            <label>Person Name</label>
+                            <input type="text" name="person_name" required placeholder="Enter person's name">
+                        </div>
+                        
+                        <div class="instructions">
+                            <h4>Capture Instructions:</h4>
+                            <ul>
+                                <li>Make sure the person's face is clearly visible</li>
+                                <li>Look directly at the camera</li>
+                                <li>20 images will be captured automatically</li>
+                                <li>Move slightly between captures for better recognition</li>
+                            </ul>
+                        </div>
+                        
+                        <button type="submit" class="btn">
+                            Start Face Capture (20 images)
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="note">
+                    <strong>Note:</strong> After adding a known person, they will be recognized with a green box and their emotion will be displayed.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function validateForm() {
+        var personName = document.querySelector('input[name="person_name"]').value.trim();
+        if (personName === '') {
+            alert('Please enter a person name');
+            return false;
+        }
+        return true;
+    }
+
+    // Function to display cookies (for debugging)
+    function displayCookies() {
+        var lat = getCookie("latitude");
+        var lon = getCookie("longitude");
+        if (lat && lon) {
+            document.getElementById('lat-display').innerText = lat;
+            document.getElementById('lon-display').innerText = lon;
+        }
+    }
+
+    // Helper function to get cookie value
+    function getCookie(name) {
+        var value = "; " + document.cookie;
+        var parts = value.split("; " + name + "=");
+        if (parts.length == 2) return parts.pop().split(";").shift();
+    }
+
+    // Call displayCookies after a short delay to ensure cookies are set
+    setTimeout(displayCookies, 1000);
+    </script>
+</body>
+</html>

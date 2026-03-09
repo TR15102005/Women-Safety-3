@@ -1,0 +1,7 @@
+1)Open anaconda Prompt
+
+2)activate myenv
+
+3)cd C:\Users\gthil\OneDrive\Desktop\Women Safety\Women Safety
+
+4)python app.py

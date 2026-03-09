@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety AI - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .sidebar-header h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-header p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1rem;
+            color: #4a5568;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: #f7fafc;
+            color: #667eea;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-icon {
+            margin-right: 1rem;
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-text {
+            flex: 1;
+        }
+
+        .nav-badge {
+            background: #f56565;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .user-info {
+            position: absolute;
+            bottom: 2rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: #a0aec0;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .welcome-title {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .welcome-subtitle {
+            color: #718096;
+            font-size: 1rem;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .stat-icon.blue { background: #e6f0ff; color: #667eea; }
+        .stat-icon.green { background: #e0f7e9; color: #48bb78; }
+        .stat-icon.purple { background: #f0e6ff; color: #9f7aea; }
+        .stat-icon.red { background: #ffe6e6; color: #f56565; }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        /* Action Cards */
+        .section-title {
+            font-size: 1.3rem;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        .action-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            border-color: #667eea;
+        }
+
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .action-icon.sos { background: #ffe6e6; color: #f56565; }
+        .action-icon.profile { background: #e6f0ff; color: #667eea; }
+        .action-icon.trusted { background: #e0f7e9; color: #48bb78; }
+        .action-icon.detection { background: #f0e6ff; color: #9f7aea; }
+
+        .action-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-description {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .action-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #a0aec0;
+            font-size: 0.85rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge.success { background: #e0f7e9; color: #48bb78; }
+        .badge.warning { background: #fff3e0; color: #ed8936; }
+
+        /* Recent Activity */
+        .activity-section {
+            background: white;
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .activity-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .activity-title {
+            font-size: 1.2rem;
+            color: #2d3748;
+            font-weight: 600;
+        }
+
+        .activity-link {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .activity-item:last-child {
+            border-bottom: none;
+        }
+
+        .activity-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 1rem;
+        }
+
+        .activity-dot.success { background: #48bb78; }
+        .activity-dot.warning { background: #ed8936; }
+        .activity-dot.danger { background: #f56565; }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-text {
+            color: #2d3748;
+            margin-bottom: 0.25rem;
+        }
+
+        .activity-time {
+            color: #a0aec0;
+            font-size: 0.85rem;
+        }
+
+        /* Quick Tips */
+        .tips-section {
+            margin-top: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 1.5rem;
+            color: white;
+        }
+
+        .tips-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .tips-title span {
+            margin-right: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .tips-list {
+            list-style: none;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .tip-item:before {
+            content: "✓";
+            margin-right: 0.75rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .user-info {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                right: auto;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🛡️ Women Safety AI</h2>
+                <p>Your personal safety companion</p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/dashboard" class="nav-link active">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/live-detection" class="nav-link">
+                        <span class="nav-icon">🎥</span>
+                        <span class="nav-text">Live Detection</span>
+                        <span class="nav-badge">Live</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/add-trusted" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-text">Add Trusted</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-text">Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/sos" class="nav-link">
+                        <span class="nav-icon">🚨</span>
+                        <span class="nav-text">SOS Emergency</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/settings" class="nav-link">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-text">Settings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/logout" class="nav-link">
+                        <span class="nav-icon">🚪</span>
+                        <span class="nav-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="user-info">
+                <div class="user-name">{{ username }}</div>
+                <div style="margin-top: 0.5rem; font-size: 0.8rem; color: #48bb78;">● Active</div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h1 class="welcome-title">Welcome back, {{ username }}! 👋</h1>
+                <p class="welcome-subtitle">Your safety is our priority. Here's what's happening with your account.</p>
+            </div>
+            
+            <!-- Stats Cards -->
+            
+            
+            <!-- Action Cards -->
+            <h2 class="section-title">Quick Actions</h2>
+            <div class="action-grid">
+                <div class="action-card" onclick="window.location='/sos'">
+                    <div class="action-icon sos">🚨</div>
+                    <h3 class="action-title">SOS Emergency</h3>
+                    <p class="action-description">Send immediate alert to your trusted contacts</p>
+                    <div class="action-meta">
+                        <span>⚠️ Emergency only</span>
+                        <span class="badge warning">Urgent</span>
+                    </div>
+                </div>
+                
+                <div class="action-card" onclick="window.location='/live-detection'">
+                    <div class="action-icon detection">🎥</div>
+                    <h3 class="action-title">Live Detection</h3>
+                    <p class="action-description">Start real-time face recognition and monitoring</p>
+                    <div class="action-meta">
+                        <span>🔴 Live now</span>
+                        <span class="badge success">Active</span>
+                    </div>
+                </div>
+                
+                <div class="action-card" onclick="window.location='/add-trusted'">
+                    <div class="action-icon trusted">👥</div>
+                    <h3 class="action-title">Add Trusted Person</h3>
+                    <p class="action-description">Add new people to your trusted network</p>
+                    <div class="action-meta">
+                        <span>📸 Face capture</span>
+                        <span class="badge success">+ Add</span>
+                    </div>
+                </div>
+                
+                <div class="action-card" onclick="window.location='/profile'">
+                    <div class="action-icon profile">👤</div>
+                    <h3 class="action-title">View Profile</h3>
+                    <p class="action-description">Manage your personal information and settings</p>
+                    <div class="action-meta">
+                        <span>🔒 Private</span>
+                        <span class="badge success">View</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Recent Activity -->
+            
+            
+            <!-- Quick Tips -->
+            <div class="tips-section">
+                <h3 class="tips-title">
+                    <span>💡</span> Safety Tips
+                </h3>
+                <ul class="tips-list">
+                    <li class="tip-item">Keep your trusted contacts updated</li>
+                    <li class="tip-item">Test the SOS feature regularly</li>
+                    <li class="tip-item">Add multiple face angles for better recognition</li>
+                    <li class="tip-item">Enable location services for accurate alerts</li>
+                    <li class="tip-item">Review detection logs daily</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Update stats dynamically (example)
+        function updateStats() {
+            // You can fetch real data from your backend here
+            console.log('Dashboard loaded');
+        }
+        
+        // Call on load
+        updateStats();
+        
+        // Refresh every 30 seconds
+        setInterval(updateStats, 30000);
+    </script>
+</body>
+</html>

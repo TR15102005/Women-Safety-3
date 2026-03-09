@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Capture Faces{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 style="color: #667eea; margin-bottom: 2rem; text-align: center;">
+        Face Capture - {{ name }}
+    </h2>
+    
+    <div class="camera-container">
+        <img src="{{ url_for('video_feed_capture', session_id=session_id) }}" id="videoFeed">
+    </div>
+    
+    <div style="text-align: center; margin-top: 2rem;">
+        <div id="progress" style="font-size: 1.2rem; margin-bottom: 1rem;">
+            Capturing images: <span id="count" style="font-weight: bold; color: #667eea;">0</span>/20
+        </div>
+        <div id="status" style="font-weight: bold;"></div>
+        <div id="timer" style="margin-top: 1rem; color: #666;"></div>
+    </div>
+</div>
+
+<script>
+let checkInterval;
+let startTime = Date.now();
+
+function checkStatus() {
+    fetch('/check-capture-status')
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById('count').textContent = data.count;
+            
+            // Calculate elapsed time
+            const elapsed = Math.floor((Date.now() - startTime) / 1000);
+            document.getElementById('timer').textContent = `Time elapsed: ${elapsed}s`;
+            
+            if (data.complete) {
+                document.getElementById('status').innerHTML = 
+                    '<p style="color: #48bb78;">✅ Face capture complete! 20 images captured. Redirecting to dashboard...</p>';
+                clearInterval(checkInterval);
+                setTimeout(() => {
+                    window.location.href = '/dashboard';
+                }, 3000);
+            } else {
+                document.getElementById('status').innerHTML = 
+                    `<p style="color: #667eea;">⏺️ Capturing... Please look at the camera</p>`;
+            }
+        })
+        .catch(error => {
+            console.error('Error checking status:', error);
+        });
+}
+
+// Start checking status immediately
+checkInterval = setInterval(checkStatus, 1000);
+
+// Auto redirect after 30 seconds if complete (safety timeout)
+setTimeout(() => {
+    fetch('/check-capture-status')
+        .then(response => response.json())
+        .then(data => {
+            if (!data.complete && data.count > 0) {
+                // If we have some images but not 20, still redirect after timeout
+                window.location.href = '/dashboard';
+            }
+        });
+}, 30000); // 30 seconds timeout
+</script>
+{% endblock %}

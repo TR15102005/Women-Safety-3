@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety AI - SOS Emergency</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            min-height: 100vh;
+        }
+
+        /* Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background: white;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
+            padding: 2rem 1.5rem;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar-header {
+            margin-bottom: 2.5rem;
+            text-align: center;
+        }
+
+        .sidebar-header h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar-header p {
+            color: #a0aec0;
+            font-size: 0.9rem;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.875rem 1rem;
+            color: #4a5568;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            background: #f7fafc;
+            color: #667eea;
+        }
+
+        .nav-link.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+
+        .nav-icon {
+            margin-right: 1rem;
+            font-size: 1.25rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-text {
+            flex: 1;
+        }
+
+        .nav-badge {
+            background: #f56565;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .user-info {
+            position: absolute;
+            bottom: 2rem;
+            left: 1.5rem;
+            right: 1.5rem;
+            padding: 1rem;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 0.25rem;
+        }
+
+        .user-email {
+            font-size: 0.85rem;
+            color: #a0aec0;
+        }
+
+        .status-dot {
+            color: #48bb78;
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* SOS Card */
+        .sos-card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+
+        .sos-card h2 {
+            color: #667eea;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .sos-button {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f56565 0%, #c53030 100%);
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            animation: pulse 2s infinite;
+            margin: 1rem auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(245, 101, 101, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .sos-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(245, 101, 101, 0.5);
+        }
+
+        .sos-button:disabled {
+            animation: none;
+            transform: scale(0.95);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 10px 30px rgba(245, 101, 101, 0.4); }
+            50% { transform: scale(1.05); box-shadow: 0 20px 40px rgba(245, 101, 101, 0.6); }
+            100% { transform: scale(1); box-shadow: 0 10px 30px rgba(245, 101, 101, 0.4); }
+        }
+
+        .sos-description {
+            color: #4a5568;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 2rem 0;
+        }
+
+        .status-message {
+            margin-top: 1.5rem;
+            font-weight: bold;
+            min-height: 30px;
+            font-size: 1.1rem;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 0.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 1rem;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            
+            .app-container {
+                flex-direction: column;
+            }
+            
+            .user-info {
+                position: relative;
+                bottom: auto;
+                left: auto;
+                right: auto;
+                margin-top: 1rem;
+            }
+            
+            .sos-card {
+                padding: 2rem;
+            }
+            
+            .sos-button {
+                width: 200px;
+                height: 200px;
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Left Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🛡️ Women Safety AI</h2>
+                <p>Your personal safety companion</p>
+            </div>
+            
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="/dashboard" class="nav-link">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/live-detection" class="nav-link">
+                        <span class="nav-icon">🎥</span>
+                        <span class="nav-text">Live Detection</span>
+                        <span class="nav-badge">Live</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/add-trusted" class="nav-link">
+                        <span class="nav-icon">👥</span>
+                        <span class="nav-text">Add Trusted</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/profile" class="nav-link">
+                        <span class="nav-icon">👤</span>
+                        <span class="nav-text">Profile</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/sos" class="nav-link active">
+                        <span class="nav-icon">🚨</span>
+                        <span class="nav-text">SOS Emergency</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="/logout" class="nav-link">
+                        <span class="nav-icon">🚪</span>
+                        <span class="nav-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="user-info">
+                <div class="user-name">{{ session.username if session.username else 'User' }}</div>
+                <div class="user-email">{{ session.trusted_email if session.trusted_email else 'No email' }}</div>
+                <div class="status-dot">● Active</div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <div class="sos-card">
+                <h2>SOS Emergency Alert</h2>
+                
+                <button onclick="sendSOS()" class="sos-button" id="sosBtn">
+                    SOS
+                </button>
+                
+                <p class="sos-description">
+                    Click the SOS button in case of emergency.<br>
+                    An alert will be sent to your trusted contact immediately.
+                </p>
+                
+                <div id="status" class="status-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    function sendSOS() {
+        const btn = document.getElementById('sosBtn');
+        const status = document.getElementById('status');
+        
+        btn.disabled = true;
+        status.innerHTML = 'Sending alert... <span class="loading"></span>';
+        status.style.color = '#667eea';
+        
+        fetch('/sos')
+            .then(response => response.text())
+            .then(() => {
+                status.innerHTML = '✅ Emergency alert sent to trusted contact!';
+                status.style.color = '#48bb78';
+                
+                setTimeout(() => {
+                    btn.disabled = false;
+                    status.innerHTML = '';
+                }, 3000);
+            })
+            .catch(error => {
+                status.innerHTML = '❌ Failed to send alert. Please try again.';
+                status.style.color = '#f56565';
+                btn.disabled = false;
+            });
+    }
+    </script>
+</body>
+</html>
